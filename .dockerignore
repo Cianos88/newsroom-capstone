@@ -1,0 +1,9 @@
+*
+!requirements.txt
+!manage.py
+!news/
+!newsroom/
+**/__pycache__
+**/*.pyc
+**/.env*
+**/*.sqlite3*
