@@ -65,7 +65,7 @@ def post_approved_article_log(article, editor, request):
             timeout=5,
         )
         response.raise_for_status()
-        return True
+        return response.status_code in (200, 201)
     except requests.RequestException:
         logger.exception("Could not log approval for article %s", article.pk)
         return False

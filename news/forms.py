@@ -19,7 +19,9 @@ class RegistrationForm(UserCreationForm):
     email = forms.EmailField(max_length=254)
     role = forms.ChoiceField(choices=User.Role.choices, initial=User.Role.READER)
     editor_code = forms.CharField(
-        required=False, widget=forms.PasswordInput, label="Editor invitation code",
+        required=False,
+        widget=forms.PasswordInput,
+        label="Editor invitation code",
         help_text="Only required for editors.",
     )
 
@@ -41,7 +43,9 @@ class RegistrationForm(UserCreationForm):
         if data.get("role") == User.Role.EDITOR and "editor_code" in self.fields:
             code = settings.EDITOR_SIGNUP_CODE
             if not code or not constant_time_compare(data.get("editor_code", ""), code):
-                self.add_error("editor_code", "Ask the newsroom for a valid editor code.")
+                self.add_error(
+                    "editor_code", "Ask the newsroom for a valid editor code."
+                )
         return data
 
 
@@ -67,7 +71,9 @@ class PublicationForm(forms.ModelForm):
         name = self.cleaned_data["name"]
         slug = slugify(name)
         if not slug or len(slug) > 140:
-            raise forms.ValidationError("Choose a shorter name with letters or numbers.")
+            raise forms.ValidationError(
+                "Choose a shorter name with letters or numbers."
+            )
         if Publisher.objects.filter(slug=slug).exists():
             raise forms.ValidationError("A publication already uses this web address.")
         self.instance.slug = slug

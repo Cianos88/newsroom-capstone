@@ -624,12 +624,18 @@ class ReviewTests(NewsroomTestCase):
         ]:
             with self.subTest(role=role):
                 self.client.logout()
-                response = self.client.post(reverse("register"), {
-                    "username": f"new_{role}", "email": f"{role}@example.org",
-                    "role": role, "is_staff": True, "is_superuser": True,
-                    "password1": "Matchday-9283-example",
-                    "password2": "Matchday-9283-example",
-                })
+                response = self.client.post(
+                    reverse("register"),
+                    {
+                        "username": f"new_{role}",
+                        "email": f"{role}@example.org",
+                        "role": role,
+                        "is_staff": True,
+                        "is_superuser": True,
+                        "password1": "Matchday-9283-example",
+                        "password2": "Matchday-9283-example",
+                    },
+                )
                 self.assertRedirects(response, reverse(page))
                 user = User.objects.get(username=f"new_{role}")
                 self.assertEqual(user.role, role)
@@ -639,13 +645,24 @@ class ReviewTests(NewsroomTestCase):
     @override_settings(DEBUG=False, EDITOR_SIGNUP_CODE="invite-test")
     def test_editor_invitation(self):
         """Outside the demo, reject missing codes and unknown roles."""
-        data = {"username": "desk", "email": "desk@example.org", "role": "editor",
-                "password1": "Matchday-9283-example", "password2": "Matchday-9283-example"}
-        self.assertContains(self.client.post(reverse("register"), data), "valid editor code")
+        data = {
+            "username": "desk",
+            "email": "desk@example.org",
+            "role": "editor",
+            "password1": "Matchday-9283-example",
+            "password2": "Matchday-9283-example",
+        }
+        self.assertContains(
+            self.client.post(reverse("register"), data), "valid editor code"
+        )
         self.client.post(reverse("register"), dict(data, role="admin"))
         self.assertFalse(User.objects.filter(username="desk").exists())
-        self.assertRedirects(self.client.post(reverse("register"),
-                             dict(data, editor_code="invite-test")), reverse("publisher_list"))
+        self.assertRedirects(
+            self.client.post(
+                reverse("register"), dict(data, editor_code="invite-test")
+            ),
+            reverse("publisher_list"),
+        )
 
     def test_publication_from_editor_desk(self):
         """Create a publication and let its journalist send a story for review."""
@@ -656,14 +673,23 @@ class ReviewTests(NewsroomTestCase):
         data = {"name": "United Weekly", "journalists": [self.journalist.pk]}
         response = self.client.post(url, data)
         publication = Publisher.objects.get(slug="united-weekly")
-        self.assertRedirects(response, reverse("publisher_detail", args=[publication.slug]))
+        self.assertRedirects(
+            response, reverse("publisher_detail", args=[publication.slug])
+        )
         self.assertCountEqual(publication.members.all(), [self.editor, self.journalist])
-        self.assertContains(self.client.post(url, dict(data, name="United-Weekly")),
-                            "already uses this web address")
+        self.assertContains(
+            self.client.post(url, dict(data, name="United-Weekly")),
+            "already uses this web address",
+        )
         self.client.force_login(self.journalist)
-        self.client.post(reverse("article_create"), {
-            "title": "Derby day", "content": "Team news", "publisher": publication.pk,
-        })
+        self.client.post(
+            reverse("article_create"),
+            {
+                "title": "Derby day",
+                "content": "Team news",
+                "publisher": publication.pk,
+            },
+        )
         story = Article.objects.get(title="Derby day")
         self.assertEqual(story.publisher, publication)
         self.assertFalse(story.approved)
@@ -729,3 +755,66 @@ class DemoTests(TestCase):
             "/register/",
         ]:
             self.assertEqual(self.client.get(path).status_code, 200, path)
+
+
+class PublishingChecks(NewsroomTestCase):
+    def setUp(self):
+        self.api = APIClient()
+        self.api.force_authenticate(self.editor)
+
+    @patch("news.services.requests.post", return_value=Mock(status_code=201))
+    def test_independent_story_reaches_the_writers_followers(self, post):
+        from rest_framework.authtoken.models import Token
+
+        self.reader.subscribed_journalists.add(self.journalist)
+        article = self.make_article()
+        result = self.api.post(f"/api/articles/{article.pk}/approve/")
+        self.assertTrue(result.data["api_logged"])
+        self.assertEqual([message.to for message in mail.outbox], [[self.reader.email]])
+        self.assertIn(article.title, mail.outbox[0].subject)
+        token = Token.objects.get(user=self.editor)
+        post.assert_called_once_with(
+            "http://testserver/api/approved/",
+            json={"article": article.pk},
+            headers={"Authorization": f"Token {token.key}"},
+            timeout=5,
+        )
+
+    @patch("news.services.requests.post")
+    def test_log_errors_leave_the_story_published(self, post):
+        for code in (400, 500):
+            with self.subTest(status=code):
+                response = requests.Response()
+                response.status_code = code
+                post.return_value = response
+                article = self.make_article()
+                with self.assertLogs("news.services", level="ERROR"):
+                    result = self.api.post(f"/api/articles/{article.pk}/approve/")
+                article.refresh_from_db()
+                self.assertTrue(article.approved)
+                self.assertFalse(result.data["api_logged"])
+
+    def test_newsletter_requires_existing_approved_stories(self):
+        draft = self.make_article()
+        for pk in (draft.pk, draft.pk + 100):
+            with self.subTest(article=pk):
+                result = self.api.post(
+                    "/api/newsletters/",
+                    {"title": "Weekend", "description": "Round-up", "articles": [pk]},
+                    format="json",
+                )
+                self.assertEqual(result.status_code, 400)
+                self.assertIn("articles", result.data)
+                self.assertFalse(Newsletter.objects.exists())
+
+    def test_duplicate_subscriptions_fail_at_database_level(self):
+        from django.db import IntegrityError, transaction
+
+        for model, source in (
+            (PublisherSubscription, {"publisher": self.publisher}),
+            (JournalistSubscription, {"journalist": self.journalist}),
+        ):
+            with self.subTest(model=model.__name__):
+                model.objects.create(reader=self.reader, **source)
+                with self.assertRaises(IntegrityError), transaction.atomic():
+                    model.objects.create(reader=self.reader, **source)
