@@ -1,3 +1,5 @@
+"""Accounts, bylines and the stories that readers can follow."""
+
 from django.conf import settings
 from django.contrib.auth.models import AbstractUser
 from django.core.exceptions import ValidationError
@@ -166,7 +168,10 @@ class JournalistSubscription(models.Model):
 
 
 class Article(models.Model):
-    """Store a journalist's independent work or a publisher's article."""
+    """A story with one public byline and a record of who submitted it.
+
+    A journalist can write independently or for a publication. The submitter
+    stays on the record even when readers see the publication as the source."""
 
     title = models.CharField(max_length=200)
     content = models.TextField()
