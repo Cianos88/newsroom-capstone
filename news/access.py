@@ -1,3 +1,5 @@
+"""Keep the three newsroom roles in sync with Django groups."""
+
 from django.contrib.auth.models import Group, Permission
 from django.contrib.contenttypes.models import ContentType
 
@@ -43,7 +45,9 @@ def group_name_for_role(role):
 
 
 def configure_role_groups(sender, **kwargs):
-    """Create role groups and attach their model permissions after migrations."""
+    """Assign permissions once Django has created the newsroom tables.
+
+    Running migrations for another app leaves the newsroom groups alone."""
     if sender.label != "news":
         return
 
