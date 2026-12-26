@@ -1,33 +1,50 @@
 # Red Devils Newsroom
 
-A Django news application for Manchester United readers. Readers can follow independent journalists and publications. Journalists submit articles for review, editors approve them, and readers receive email when a followed source publishes a story.
+![Red Devils Newsroom. From the press box to the inbox.](assets/newsroom.svg)
 
-## Features
+[![Newsroom checks](https://github.com/Cianos88/newsroom-capstone/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/Cianos88/newsroom-capstone/actions/workflows/check.yml)
+[Editorial workflow](docs/workflow.rst) · [Python reference](news/services.py) · [Tests](news/tests.py)
 
-- Reader, journalist and editor roles with matching Django groups.
-- Publication membership and reader subscriptions to publications or journalists.
-- Article submission, editorial approval, rejection, editing and deletion.
-- Email delivery to readers who follow the article's source.
-- Newsletters curated from approved articles.
-- Token-authenticated REST API for articles, subscriptions, publications, newsletters and approval logs.
-- SQLite for local development and tests, with a MariaDB configuration option.
+I built this around a choice I’d want as a United fan. I might follow a journalist for their tactical analysis without wanting every match report their publication puts out. In this app, the byline decides who gets the email.
 
-## Try the newsroom
+| Who | What they can do |
+| --- | --- |
+| Reader | Follow individual writers or publications and see a personal feed. |
+| Journalist | Submit a story independently or write for a publication. |
+| Editor | Create a publication, add writers and approve or return a story. |
 
-Open **Latest** to read an independent piece by Jamie Byrne and a story from Old Trafford Dispatch. Both appear in **The Weekly Read**. A reader can follow either source under **My sources**.
+When a writer edits a published piece, it comes off the public feed until an editor approves it again. The tests cover that handover, who receives each email and what happens if the approval log goes down.
 
-For the editorial workflow, sign in as a journalist and choose **My newsroom → Submit a story**. An editor can request changes or approve the story in **Review queue**. When the writer edits a published piece, it goes back for review and disappears from public pages until approved again.
+## Run locally
 
-## Set up
-
-I used Python 3.13 on macOS. If you have the submission ZIP, extract it, open the `red_devils_newsroom` folder containing `manage.py` and skip the two Git commands below.
-
-Clone the repository and enter the project folder.
+Clone the project first, then choose Docker or a Python environment.
 
 ```bash
-git clone https://github.com/Cianos88/red-devils-newsroom.git
-cd red-devils-newsroom
+git clone https://github.com/Cianos88/newsroom-capstone.git
+cd newsroom-capstone
 ```
+
+### Docker
+
+With Docker running, build the image and start the local demo.
+
+```bash
+docker build -t newsroom .
+docker run -d --name newsroom -p 127.0.0.1:8000:8000 newsroom
+docker logs -f newsroom
+```
+
+The container creates the SQLite tables on startup. Once Django is listening, press Ctrl+C to leave the logs. On a fresh container, load the optional sample stories once.
+
+```bash
+docker exec newsroom python manage.py loaddata demo_content
+```
+
+Open [the newsroom](http://127.0.0.1:8000/). Use `docker stop newsroom` and `docker start newsroom` to keep the demo data. Removing the container deletes its database. Run the tests separately with `docker run --rm newsroom python manage.py test`.
+
+### Python virtual environment
+
+Use Python 3.12. These commands are for macOS or Linux.
 
 Create and activate a virtual environment.
 
@@ -61,7 +78,9 @@ Start the development server. The three newsroom roles are available directly on
 python manage.py runserver
 ```
 
-Open `http://127.0.0.1:8000/`. Select **Join** and choose a role. A Django administrator account is optional.
+## Try the editorial workflow
+
+Open [the newsroom](http://127.0.0.1:8000/). Select **Join** and choose a role. A Django administrator account is optional.
 
 1. Register a **Journalist**, then sign out.
 2. Register an **Editor** and choose **Publications → Create publication**. Enter the publication name and description, tick the journalist and save. The editor becomes a member automatically.
@@ -70,7 +89,9 @@ Open `http://127.0.0.1:8000/`. Select **Join** and choose a role. A Django admin
 
 Editor registration is open in the local demo. Set `EDITOR_SIGNUP_CODE` in the environment to require an invitation. With `DJANGO_DEBUG=false`, editor registration always requires a configured code. Before hosting publicly, set a private `DJANGO_SECRET_KEY`, disable debug and restrict allowed hosts. None of the sign-up choices grants Django administrator access.
 
-The development email backend prints messages in the terminal. To send live email, select Django's SMTP backend and set the SMTP environment variables before starting Django.
+For a stable signing key, run `python -c "import secrets; print(secrets.token_urlsafe(50))"` and set the result as `DJANGO_SECRET_KEY` in your shell. For Docker, pass `-e DJANGO_SECRET_KEY` before the image name. Without it, sessions expire when Django restarts. Keep keys, tokens and SMTP credentials out of Git. The development server is for local use.
+
+The development email backend prints messages in the terminal. To send live email, obtain credentials from your email provider, select Django's SMTP backend and set the SMTP environment variables before starting Django.
 
 ```bash
 export EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend
@@ -152,9 +173,14 @@ Stop the local service when it is not needed with `brew services stop mariadb`.
 
 `PyMySQL` provides the MySQL-compatible driver used by Django. The `.venv`, local database, and secrets are excluded from the project files.
 
-## Project files
+## Documentation
 
-- `news/` contains the data models, forms, pages, API, permissions and tests.
-- `newsroom/` contains project settings and URL routing.
-- `Planning/` contains the project plan, data model and approval sequence.
+Open [the guide](docs/index.rst) here or open `docs/_build/html/index.html` in a browser after cloning. The HTML includes a searchable reference built from the Python docstrings.
 
+To rebuild it, activate the Python environment above and run these commands from the project root with Make installed.
+
+```bash
+python -m pip install -r requirements-docs.txt
+make -C docs clean
+make -C docs html SPHINXOPTS="-W"
+```

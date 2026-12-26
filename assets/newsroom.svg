@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340">
+<title>Red Devils Newsroom — from the press box to the inbox</title>
+<defs>
+<linearGradient id="red" x2="1" y2="1"><stop stop-color="#df1034"/><stop offset="1" stop-color="#85031b"/></linearGradient>
+<pattern id="grass" width="130" height="100" patternUnits="userSpaceOnUse"><path fill="#fff" opacity=".045" d="M0 0h65v100H0z"/></pattern>
+</defs>
+<rect width="1200" height="340" fill="#17191d"/>
+<path fill="url(#red)" d="M745 0h455v340H615z"/>
+<g transform="translate(967 161) rotate(21)">
+<rect x="-188" y="-310" width="376" height="620" fill="url(#grass)"/>
+<g stroke="#fff" opacity=".65" stroke-width="2" fill="none">
+<path d="M-188 -310v620M188 -310v620M-188 0h376"/>
+<circle r="77"/></g>
+<g fill="#fff"><circle r="6"/><circle cx="-108" cy="68" r="10"/><circle cx="130" cy="-108" r="10"/><circle cx="62" cy="42" r="10"/></g>
+<path d="M-108 68Q-69 -122 130 -108L62 42" stroke="#fff" stroke-dasharray="7 7" fill="none" stroke-width="3"/>
+<path d="M56 22l6 20 20 -8" fill="none" stroke="white" stroke-width="3"/>
+</g>
+<g font-family="Arial, Helvetica, sans-serif" fill="#fff">
+<rect x="56" y="52" width="44" height="5" fill="#eb2143"/>
+<text x="116" y="62" font-size="17" font-weight="bold" letter-spacing="4">MANCHESTER  /  FOOTBALL</text>
+<text x="52" y="151" font-size="78" font-weight="bold" letter-spacing="-3">Red Devils</text>
+<text x="52" y="225" font-size="78" font-weight="bold" letter-spacing="-3">Newsroom</text>
+<text x="56" y="286" font-size="26" fill="#dedede">From the press box to the inbox.</text>
+</g></svg>
