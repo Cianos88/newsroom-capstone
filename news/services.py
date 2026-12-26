@@ -1,3 +1,5 @@
+"""Publish stories and newsletters, notify readers and record approvals."""
+
 import logging
 from smtplib import SMTPException
 
@@ -72,7 +74,15 @@ def post_approved_article_log(article, editor, request):
 
 
 def approve_article(article, editor, request):
-    """Approve an article, email subscribers, and record the API event."""
+    """Publish a story once and report how delivery went.
+
+    :param article: The submission selected in the review queue.
+    :param editor: The account that approved the story.
+    :param request: The incoming request used to build the logging URL.
+    :returns: The email count and whether the API recorded the approval.
+
+    If the log request times out, the story stays published. A second
+    approval skips the mailing so readers do not receive another copy."""
     if article.approved:
         return {"email_count": 0, "api_logged": hasattr(article, "api_log")}
 
