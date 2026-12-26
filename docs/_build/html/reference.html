@@ -1,0 +1,309 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python reference &mdash; Red Devils Newsroom  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/newsroom.css?v=d8236d2a" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="What happens after submission?" href="workflow.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Red Devils Newsroom
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="workflow.html">What happens after submission?</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Python reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#module-news.models">Bylines and subscriptions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#news.models.Article"><code class="docutils literal notranslate"><span class="pre">Article</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#news.models.Article.DoesNotExist"><code class="docutils literal notranslate"><span class="pre">Article.DoesNotExist</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#news.models.Article.MultipleObjectsReturned"><code class="docutils literal notranslate"><span class="pre">Article.MultipleObjectsReturned</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#news.models.Article.clean"><code class="docutils literal notranslate"><span class="pre">Article.clean()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#news.models.Article.source_name"><code class="docutils literal notranslate"><span class="pre">Article.source_name</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#news.models.JournalistSubscription"><code class="docutils literal notranslate"><span class="pre">JournalistSubscription</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#news.models.JournalistSubscription.DoesNotExist"><code class="docutils literal notranslate"><span class="pre">JournalistSubscription.DoesNotExist</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#news.models.JournalistSubscription.MultipleObjectsReturned"><code class="docutils literal notranslate"><span class="pre">JournalistSubscription.MultipleObjectsReturned</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#news.models.JournalistSubscription.clean"><code class="docutils literal notranslate"><span class="pre">JournalistSubscription.clean()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#news.models.PublisherSubscription"><code class="docutils literal notranslate"><span class="pre">PublisherSubscription</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#news.models.PublisherSubscription.DoesNotExist"><code class="docutils literal notranslate"><span class="pre">PublisherSubscription.DoesNotExist</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#news.models.PublisherSubscription.MultipleObjectsReturned"><code class="docutils literal notranslate"><span class="pre">PublisherSubscription.MultipleObjectsReturned</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#news.models.PublisherSubscription.clean"><code class="docutils literal notranslate"><span class="pre">PublisherSubscription.clean()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#module-news.access">Role permissions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#news.access.configure_role_groups"><code class="docutils literal notranslate"><span class="pre">configure_role_groups()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#news.access.sync_user_role_group"><code class="docutils literal notranslate"><span class="pre">sync_user_role_group()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#module-news.services">Publication and email</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#news.services.approve_article"><code class="docutils literal notranslate"><span class="pre">approve_article()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#news.services.article_subscriber_emails"><code class="docutils literal notranslate"><span class="pre">article_subscriber_emails()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#news.services.newsletter_subscriber_emails"><code class="docutils literal notranslate"><span class="pre">newsletter_subscriber_emails()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#news.services.notify_readers"><code class="docutils literal notranslate"><span class="pre">notify_readers()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#news.services.post_approved_article_log"><code class="docutils literal notranslate"><span class="pre">post_approved_article_log()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#news.services.publish_newsletter"><code class="docutils literal notranslate"><span class="pre">publish_newsletter()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#news.services.reject_article"><code class="docutils literal notranslate"><span class="pre">reject_article()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#news.services.send_approved_article"><code class="docutils literal notranslate"><span class="pre">send_approved_article()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Red Devils Newsroom</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Python reference</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/reference.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="python-reference">
+<h1>Python reference<a class="headerlink" href="#python-reference" title="Link to this heading"></a></h1>
+<section id="module-news.models">
+<span id="bylines-and-subscriptions"></span><h2>Bylines and subscriptions<a class="headerlink" href="#module-news.models" title="Link to this heading"></a></h2>
+<p>Accounts, bylines and the stories that readers can follow.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="news.models.Article">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">news.models.</span></span><span class="sig-name descname"><span class="pre">Article</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/models.html#Article"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.models.Article" title="Link to this definition"></a></dt>
+<dd><p>A story with one public byline and a record of who submitted it.</p>
+<p>A journalist can write independently or for a publication. The submitter
+stays on the record even when readers see the publication as the source.</p>
+<dl class="py exception">
+<dt class="sig sig-object py" id="news.models.Article.DoesNotExist">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DoesNotExist</span></span><a class="headerlink" href="#news.models.Article.DoesNotExist" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="news.models.Article.MultipleObjectsReturned">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">MultipleObjectsReturned</span></span><a class="headerlink" href="#news.models.Article.MultipleObjectsReturned" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="news.models.Article.clean">
+<span class="sig-name descname"><span class="pre">clean</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/models.html#Article.clean"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.models.Article.clean" title="Link to this definition"></a></dt>
+<dd><p>Check that the article source and submitting account are valid.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="news.models.Article.source_name">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">source_name</span></span><a class="headerlink" href="#news.models.Article.source_name" title="Link to this definition"></a></dt>
+<dd><p>Return the journalist or publication name shown as the source.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="news.models.JournalistSubscription">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">news.models.</span></span><span class="sig-name descname"><span class="pre">JournalistSubscription</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/models.html#JournalistSubscription"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.models.JournalistSubscription" title="Link to this definition"></a></dt>
+<dd><p>Record a reader following an independent journalist.</p>
+<dl class="py exception">
+<dt class="sig sig-object py" id="news.models.JournalistSubscription.DoesNotExist">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DoesNotExist</span></span><a class="headerlink" href="#news.models.JournalistSubscription.DoesNotExist" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="news.models.JournalistSubscription.MultipleObjectsReturned">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">MultipleObjectsReturned</span></span><a class="headerlink" href="#news.models.JournalistSubscription.MultipleObjectsReturned" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="news.models.JournalistSubscription.clean">
+<span class="sig-name descname"><span class="pre">clean</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/models.html#JournalistSubscription.clean"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.models.JournalistSubscription.clean" title="Link to this definition"></a></dt>
+<dd><p>Require a reader to follow a journalist account.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="news.models.PublisherSubscription">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">news.models.</span></span><span class="sig-name descname"><span class="pre">PublisherSubscription</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/models.html#PublisherSubscription"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.models.PublisherSubscription" title="Link to this definition"></a></dt>
+<dd><p>Record a reader following a publication.</p>
+<dl class="py exception">
+<dt class="sig sig-object py" id="news.models.PublisherSubscription.DoesNotExist">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DoesNotExist</span></span><a class="headerlink" href="#news.models.PublisherSubscription.DoesNotExist" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="news.models.PublisherSubscription.MultipleObjectsReturned">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">MultipleObjectsReturned</span></span><a class="headerlink" href="#news.models.PublisherSubscription.MultipleObjectsReturned" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="news.models.PublisherSubscription.clean">
+<span class="sig-name descname"><span class="pre">clean</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/models.html#PublisherSubscription.clean"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.models.PublisherSubscription.clean" title="Link to this definition"></a></dt>
+<dd><p>Limit publication subscriptions to reader accounts.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-news.access">
+<span id="role-permissions"></span><h2>Role permissions<a class="headerlink" href="#module-news.access" title="Link to this heading"></a></h2>
+<p>Keep the three newsroom roles in sync with Django groups.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="news.access.configure_role_groups">
+<span class="sig-prename descclassname"><span class="pre">news.access.</span></span><span class="sig-name descname"><span class="pre">configure_role_groups</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sender</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/access.html#configure_role_groups"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.access.configure_role_groups" title="Link to this definition"></a></dt>
+<dd><p>Assign permissions once Django has created the newsroom tables.</p>
+<p>Running migrations for another app leaves the newsroom groups alone.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.access.sync_user_role_group">
+<span class="sig-prename descclassname"><span class="pre">news.access.</span></span><span class="sig-name descname"><span class="pre">sync_user_role_group</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sender</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">instance</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/access.html#sync_user_role_group"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.access.sync_user_role_group" title="Link to this definition"></a></dt>
+<dd><p>Keep the user’s Django group aligned with their role field.</p>
+</dd></dl>
+
+</section>
+<section id="module-news.services">
+<span id="publication-and-email"></span><h2>Publication and email<a class="headerlink" href="#module-news.services" title="Link to this heading"></a></h2>
+<p>Publish stories and newsletters, notify readers and record approvals.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="news.services.approve_article">
+<span class="sig-prename descclassname"><span class="pre">news.services.</span></span><span class="sig-name descname"><span class="pre">approve_article</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">article</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">editor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/services.html#approve_article"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.services.approve_article" title="Link to this definition"></a></dt>
+<dd><p>Publish a story once and report how delivery went.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>article</strong> – The submission selected in the review queue.</p></li>
+<li><p><strong>editor</strong> – The account that approved the story.</p></li>
+<li><p><strong>request</strong> – The incoming request used to build the logging URL.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The email count and whether the API recorded the approval.</p>
+</dd>
+</dl>
+<p>If the log request times out, the story stays published. A second
+approval skips the mailing so readers do not receive another copy.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.services.article_subscriber_emails">
+<span class="sig-prename descclassname"><span class="pre">news.services.</span></span><span class="sig-name descname"><span class="pre">article_subscriber_emails</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">article</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/services.html#article_subscriber_emails"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.services.article_subscriber_emails" title="Link to this definition"></a></dt>
+<dd><p>Return unique email addresses following the article’s source.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.services.newsletter_subscriber_emails">
+<span class="sig-prename descclassname"><span class="pre">news.services.</span></span><span class="sig-name descname"><span class="pre">newsletter_subscriber_emails</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">newsletter</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/services.html#newsletter_subscriber_emails"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.services.newsletter_subscriber_emails" title="Link to this definition"></a></dt>
+<dd><p>Return unique reader emails following sources in a newsletter.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.services.notify_readers">
+<span class="sig-prename descclassname"><span class="pre">news.services.</span></span><span class="sig-name descname"><span class="pre">notify_readers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">subject</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recipients</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/services.html#notify_readers"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.services.notify_readers" title="Link to this definition"></a></dt>
+<dd><p>Send individual messages so readers cannot see other addresses.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.services.post_approved_article_log">
+<span class="sig-prename descclassname"><span class="pre">news.services.</span></span><span class="sig-name descname"><span class="pre">post_approved_article_log</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">article</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">editor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/services.html#post_approved_article_log"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.services.post_approved_article_log" title="Link to this definition"></a></dt>
+<dd><p>Post an approval record to this application’s authenticated API.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.services.publish_newsletter">
+<span class="sig-prename descclassname"><span class="pre">news.services.</span></span><span class="sig-name descname"><span class="pre">publish_newsletter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">newsletter</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/services.html#publish_newsletter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.services.publish_newsletter" title="Link to this definition"></a></dt>
+<dd><p>Publish a newsletter and email its subscribed readers once.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.services.reject_article">
+<span class="sig-prename descclassname"><span class="pre">news.services.</span></span><span class="sig-name descname"><span class="pre">reject_article</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">article</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">editor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">note</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/services.html#reject_article"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.services.reject_article" title="Link to this definition"></a></dt>
+<dd><p>Mark an unapproved submission as rejected with an optional note.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.services.send_approved_article">
+<span class="sig-prename descclassname"><span class="pre">news.services.</span></span><span class="sig-name descname"><span class="pre">send_approved_article</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">article</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/services.html#send_approved_article"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.services.send_approved_article" title="Link to this definition"></a></dt>
+<dd><p>Email an approved article to the readers who follow its source.</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="workflow.html" class="btn btn-neutral float-left" title="What happens after submission?" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
