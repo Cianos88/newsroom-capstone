@@ -18,5 +18,5 @@ jobs:
           trap 'docker logs newsroom && docker rm -f newsroom' EXIT
           curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/ > /dev/null
           docker exec newsroom python manage.py loaddata demo_content
-          curl -fsS http://127.0.0.1:8000/ | grep 'Old Trafford Dispatch'
-          curl -fsS http://127.0.0.1:8000/static/news/style.css > /dev/null
+          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/ | grep 'Old Trafford Dispatch'
+          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/static/news/style.css > /dev/null
